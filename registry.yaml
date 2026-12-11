@@ -155,7 +155,7 @@ registry:
         outputStyle: "Skippy"
   configs:
     - name: statusline
-      description: Claude Code status line script — model name, abbreviated directory, git branch + dirty marker, color-coded context-window %, 5-hour rate-limit % with time-to-reset, and 7-day (weekly) rate-limit % with reset date. Reads statusLine JSON from stdin; prefers jq, falls back to python3; no network calls. Install GLOBALLY — the settings fragment points at ~/.claude/statusline.sh.
+      description: Claude Code status line script — session name, model + effort level and fast-mode marker, abbreviated directory, git branch + dirty marker, context tokens in use / window size (colored by context %), prompt-cache time to expiry, 5-hour limit when the account has one, and weekly limit % with per-model weekly limits (e.g. Fable) and reset time. Reads statusLine JSON from stdin; prefers jq, falls back to python3. Per-model limits come from a cached copy of the usage endpoint (STATUSLINE_USAGE_CACHE; refreshed in the background by STATUSLINE_USAGE_REFRESH when stale); the script itself makes no network calls. Install GLOBALLY — the settings fragment points at ~/.claude/statusline.sh.
       source: https://github.com/orakitine/toolbox/blob/main/statusline/statusline.sh
       settings:
         statusLine:
